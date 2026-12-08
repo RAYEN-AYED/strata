@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strata — Studio d'architecture</title>
+  <meta name="description" content="Strata, studio d'architecture et d'intérieur : projets, planificateur d'espace, estimation de budget et prise de rendez-vous.">
+  <meta name="theme-color" content="#f3efe7">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1b19'/%3E%3Cpath d='M7 11h18M10 16h15M7 21h13' stroke='%23e07a5f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { const t = localStorage.getItem('strata-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <header class="top" id="top">
+    <div class="wrap top__in">
+      <a class="logo" href="#accueil" aria-label="Strata, accueil">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="logo__bg"/><path d="M7 11h18M10 16h15M7 21h13" class="logo__lines"/></svg>
+        <span>Strata</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="#projets">Projets</a>
+        <a href="#planificateur">Planificateur</a>
+        <a href="#estimation">Estimation</a>
+        <a href="#methode">Méthode</a>
+        <a href="#contact" class="nav__cta">Prendre rendez-vous</a>
+      </nav>
+      <div class="top__actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Activer le thème sombre" aria-pressed="false">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Accueil -->
+    <section class="hero" id="accueil">
+      <div class="wrap hero__in">
+        <div class="hero__text">
+          <p class="eyebrow"><span class="dot"></span> Studio d'architecture &amp; d'intérieur — Tunis · Lyon</p>
+          <h1 class="hero__title">Dessiner l'espace,<br><em>avant</em> de le bâtir.</h1>
+          <p class="hero__lead">Maisons, lieux de travail, équipements publics : Strata conçoit des bâtiments sobres et lumineux, de la première esquisse à la remise des clés.</p>
+          <div class="hero__btns">
+            <a class="btn btn--primary" href="#projets">Voir les projets</a>
+            <a class="btn btn--ghost" href="#estimation">Estimer mon projet</a>
+          </div>
+          <dl class="stats">
+            <div><dt>Projets livrés</dt><dd><span class="count" data-to="148">0</span></dd></div>
+            <div><dt>Prix &amp; mentions</dt><dd><span class="count" data-to="12">0</span></dd></div>
+            <div><dt>Clients satisfaits</dt><dd><span class="count" data-to="97">0</span>&nbsp;%</dd></div>
+          </dl>
+        </div>
+        <figure class="hero__art" id="hero3d" data-state="loading">
+          <img class="hero__fallback" src="img/atlas.jpg" alt="Rendu 3D de la Maison Atlas" width="1600" height="1200">
+          <canvas id="heroCanvas" tabindex="0" role="slider" aria-label="Maquette 3D de la Maison Atlas : glissez ou utilisez les flèches pour la faire tourner" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></canvas>
+          <div class="hud" aria-live="polite">
+            <span class="hud__label">Construction</span>
+            <b class="hud__step" id="buildStep">Terrain</b>
+            <span class="hud__bar"><span id="buildBar"></span></span>
+          </div>
+          <button class="hero__rebuild" id="rebuildBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+            Reconstruire
+          </button>
+          <p class="hero__hint" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/></svg>
+            Glissez pour tourner
+          </p>
+          <figcaption class="hero__tag"><b>Maison Atlas</b><span>Maquette 3D · 240 m² · 2026</span></figcaption>
+        </figure>
+      </div>
+      <div class="ticker" aria-hidden="true"><div class="ticker__track">
+        <span>Résidentiel</span><span>Bureaux</span><span>Écoles</span><span>Rénovation</span><span>Intérieur</span><span>Paysage</span><span>Résidentiel</span><span>Bureaux</span><span>Écoles</span><span>Rénovation</span><span>Intérieur</span><span>Paysage</span>
+      </div></div>
+    </section>
+
+    <!-- Projets -->
+    <section class="section" id="projets" aria-labelledby="projetsTitle">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">01 — Réalisations</p>
+          <h2 id="projetsTitle">Des projets qui <em>tiennent debout</em>.</h2>
+          <p class="sec-head__lead">Filtrez, cherchez, ouvrez une fiche et faites glisser le curseur pour passer du plan au bâtiment livré.</p>
+        </header>
+
+        <div class="toolbar">
+          <div class="chips" role="group" aria-label="Filtrer par catégorie" id="chips">
+            <button class="chip is-on" data-cat="tous" aria-pressed="true">Tous</button>
+            <button class="chip" data-cat="residentiel" aria-pressed="false">Résidentiel</button>
+            <button class="chip" data-cat="tertiaire" aria-pressed="false">Tertiaire</button>
+            <button class="chip" data-cat="public" aria-pressed="false">Public</button>
+            <button class="chip" data-cat="interieur" aria-pressed="false">Intérieur</button>
+          </div>
+          <div class="toolbar__right">
+            <label class="search">
+              <span class="sr-only">Rechercher un projet</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="search" type="search" placeholder="Rechercher (ville, nom…)" autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+            <label class="select">
+              <span class="sr-only">Trier les projets</span>
+              <select id="sort">
+                <option value="recent">Plus récents</option>
+                <option value="surface">Plus grande surface</option>
+                <option value="nom">Nom (A → Z)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <ul class="grid" id="grid"></ul>
+        <div class="empty" id="empty" hidden>
+          <p>Aucun projet ne correspond à cette recherche.</p>
+          <button class="btn btn--ghost" id="resetFilters" type="button">Réinitialiser les filtres</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planificateur -->
+    <section class="section section--alt" id="planificateur" aria-labelledby="planTitle">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">02 — Planificateur</p>
+          <h2 id="planTitle">Aménagez la pièce <em>avant</em> les travaux.</h2>
+          <p class="sec-head__lead">Une vraie pièce en 3D : ajoutez tout le mobilier dont vous avez besoin, choisissez la matière de chaque partie (tissu, bois, métal, pierre…) et tournez autour, au-dessus ou à l'intérieur, à 360°.</p>
+        </header>
+
+        <div class="pl" id="planner3d" data-state="loading" data-grid="off">
+          <div class="pl-stage">
+            <div class="pl-view3d">
+              <canvas id="plCanvas" tabindex="0" role="application" aria-roledescription="vue 3D" aria-label="Pièce en 3D. Glissez pour tourner autour, molette ou pincement pour zoomer, cliquez un objet pour le sélectionner, puis glissez-le pour le déplacer."></canvas>
+              <p class="pl-fallback" id="plFallback" hidden></p>
+              <div class="pl-toolbar" role="group" aria-label="Vues">
+                <button type="button" class="pl-view" data-view="perspective" aria-pressed="true">3D</button>
+                <button type="button" class="pl-view" data-view="dessus" aria-pressed="false">Dessus</button>
+                <button type="button" class="pl-view" data-view="face" aria-pressed="false">Face</button>
+                <button type="button" class="pl-view" data-view="visite" aria-pressed="false">360° immersif</button>
+              </div>
+              <div class="pl-tools">
+                <div class="pl-compass" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><g id="plNeedle"><path d="M20 5l4 15h-8z" class="n"/><path d="M20 35l-4-15h8z"/></g></svg><span id="plAz">0°</span></div>
+                <button type="button" class="pl-tool" id="plZoomIn" aria-label="Zoomer">+</button>
+                <button type="button" class="pl-tool" id="plZoomOut" aria-label="Dézoomer">−</button>
+                <button type="button" class="pl-tool" id="plAuto" aria-pressed="false" aria-label="Rotation automatique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+                <button type="button" class="pl-tool" id="plGridBtn" aria-pressed="false" aria-label="Afficher la grille de 50 cm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/></svg></button>
+                <button type="button" class="pl-tool" id="plShot" aria-label="Enregistrer une capture de la vue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+              </div>
+              <div class="pl-label" id="plLabel" hidden></div>
+              <span class="pl-dim" id="plDimW"></span>
+              <span class="pl-dim" id="plDimD"></span>
+              <p class="pl-help" aria-hidden="true">Clic : choisir un objet · Glisser l'objet choisi : le déplacer · Glisser ailleurs : tourner · Molette : zoom</p>
+            </div>
+            <div class="pl-bar">
+              <span id="plCount">0 objet</span>
+              <span id="plOcc">0 % du sol</span>
+              <span>Budget mobilier <b id="plBudget">0 €</b></span>
+              <span class="pl-saved" id="plSaved" aria-live="polite"></span>
+              <button type="button" class="btn btn--sm btn--ghost" id="plListBtn" aria-expanded="false" aria-controls="plList">Liste des objets</button>
+              <button type="button" class="btn btn--sm btn--ghost" id="plReset">Réinitialiser</button>
+            </div>
+            <ul class="pl-list" id="plList" hidden></ul>
+          </div>
+          <aside class="pl-insp" id="plInspector" aria-label="Réglages"></aside>
+          <div class="pl-catalog">
+            <div class="pl-cat-head">
+              <p class="pl-cat-title">Catalogue <span id="plCatCount"></span></p>
+              <label class="search pl-search"><span class="sr-only">Rechercher dans le catalogue</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="plSearch" type="search" placeholder="Canapé, lit, lavabo…" autocomplete="off"></label>
+            </div>
+            <div class="pl-cats" id="plCats" role="tablist" aria-label="Catégories du catalogue"></div>
+            <ul class="pl-grid" id="plGrid"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estimation -->
+    <section class="section" id="estimation" aria-labelledby="estTitle">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">03 — Estimation</p>
+          <h2 id="estTitle">Votre budget, <em>en direct</em>.</h2>
+          <p class="sec-head__lead">Une première fourchette indicative, calculée à partir de nos chantiers récents.</p>
+        </header>
+
+        <div class="estimator">
+          <form class="est-form" id="estForm" novalidate>
+            <fieldset>
+              <legend>Type de projet</legend>
+              <div class="seg" id="typeSeg">
+                <label><input type="radio" name="type" value="neuf" checked><span>Maison neuve</span></label>
+                <label><input type="radio" name="type" value="renovation"><span>Rénovation</span></label>
+                <label><input type="radio" name="type" value="extension"><span>Extension</span></label>
+                <label><input type="radio" name="type" value="interieur"><span>Intérieur</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="surface">Surface <output id="surfaceOut" for="surface">140 m²</output></label>
+              <input type="range" id="surface" min="20" max="400" step="5" value="140">
+            </div>
+            <fieldset>
+              <legend>Gamme de finitions</legend>
+              <div class="seg seg--3" id="rangeSeg">
+                <label><input type="radio" name="gamme" value="essentielle"><span>Essentielle</span></label>
+                <label><input type="radio" name="gamme" value="signature" checked><span>Signature</span></label>
+                <label><input type="radio" name="gamme" value="prestige"><span>Prestige</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Options</legend>
+              <div class="opts">
+                <label class="opt"><input type="checkbox" name="opt" value="solaire"><span>Panneaux solaires</span><small>+ 9 800 €</small></label>
+                <label class="opt"><input type="checkbox" name="opt" value="domotique"><span>Domotique</span><small>+ 6 500 €</small></label>
+                <label class="opt"><input type="checkbox" name="opt" value="piscine"><span>Piscine</span><small>+ 28 000 €</small></label>
+                <label class="opt"><input type="checkbox" name="opt" value="jardin"><span>Paysagisme</span><small>+ 7 200 €</small></label>
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="est-result" aria-live="polite">
+            <p class="est-result__label">Budget estimé</p>
+            <p class="est-result__total"><span id="estTotal">0</span>&nbsp;€</p>
+            <p class="est-result__range" id="estRange"></p>
+            <div class="est-split">
+              <svg viewBox="0 0 120 120" class="donut" id="donut" role="img" aria-label="Répartition du budget"></svg>
+              <ul class="legend" id="legend"></ul>
+            </div>
+            <div class="est-meta">
+              <div><span>Durée</span><b id="estDuration">—</b></div>
+              <div><span>Prix au m²</span><b id="estM2">—</b></div>
+            </div>
+            <button class="btn btn--primary btn--block" id="estToContact" type="button">Recevoir ce devis détaillé</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Méthode -->
+    <section class="section section--alt" id="methode" aria-labelledby="methTitle">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">04 — Méthode</p>
+          <h2 id="methTitle">Cinq étapes, <em>zéro surprise</em>.</h2>
+        </header>
+        <div class="steps">
+          <div class="steps__tabs" role="tablist" aria-label="Étapes du projet" id="stepTabs"></div>
+          <div class="steps__progress" aria-hidden="true"><span id="stepBar"></span></div>
+          <div id="stepPanels"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact" aria-labelledby="contactTitle">
+      <div class="wrap contact">
+        <div class="contact__intro">
+          <p class="kicker">05 — Rendez-vous</p>
+          <h2 id="contactTitle">Parlons de <em>votre</em> lieu.</h2>
+          <p>Un premier rendez-vous d'une heure, au studio ou en visio, pour comprendre votre projet. Sans engagement.</p>
+          <ul class="contact__list">
+            <li><span>Studio</span>14 rue des Ateliers, Tunis</li>
+            <li><span>Horaires</span>Lun – Sam, 9 h – 18 h</li>
+            <li><span>Réponse</span>sous 24 h ouvrées</li>
+          </ul>
+        </div>
+        <form class="form" id="contactForm" novalidate>
+          <div class="form__row">
+            <div class="field">
+              <label for="fName">Nom complet</label>
+              <input id="fName" name="name" autocomplete="name" required aria-describedby="eName">
+              <p class="err" id="eName"></p>
+            </div>
+            <div class="field">
+              <label for="fEmail">E-mail</label>
+              <input id="fEmail" name="email" type="email" autocomplete="email" required aria-describedby="eEmail">
+              <p class="err" id="eEmail"></p>
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="fPhone">Téléphone <small>(facultatif)</small></label>
+              <input id="fPhone" name="phone" type="tel" autocomplete="tel" aria-describedby="ePhone" placeholder="+216 20 123 456">
+              <p class="err" id="ePhone"></p>
+            </div>
+            <div class="field">
+              <label for="fType">Type de projet</label>
+              <select id="fType" name="type" required aria-describedby="eType">
+                <option value="">Choisir…</option>
+                <option value="neuf">Maison neuve</option>
+                <option value="renovation">Rénovation</option>
+                <option value="extension">Extension</option>
+                <option value="interieur">Intérieur</option>
+              </select>
+              <p class="err" id="eType"></p>
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="fDate">Date souhaitée</label>
+              <input id="fDate" name="date" type="date" required aria-describedby="eDate">
+              <p class="err" id="eDate"></p>
+            </div>
+            <fieldset class="field">
+              <legend>Format</legend>
+              <div class="seg seg--2">
+                <label><input type="radio" name="format" value="Au studio" checked><span>Au studio</span></label>
+                <label><input type="radio" name="format" value="En visio"><span>En visio</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="field">
+            <label for="fMsg">Votre projet en quelques mots</label>
+            <textarea id="fMsg" name="message" rows="4" required aria-describedby="eMsg" maxlength="500"></textarea>
+            <p class="err" id="eMsg"></p>
+            <p class="charcount"><span id="msgCount">0</span> / 500</p>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Demander le rendez-vous</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <a class="logo" href="#accueil" aria-label="Strata, retour en haut">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="logo__bg"/><path d="M7 11h18M10 16h15M7 21h13" class="logo__lines"/></svg>
+        <span>Strata</span>
+      </a>
+      <p>Dessiner l'espace, avant de le bâtir.</p>
+      <p class="foot__small">Studio fictif — projet de démonstration. Noms, lieux et chiffres inventés.</p>
+    </div>
+  </footer>
+
+  <!-- Modale projet -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel modal__panel--wide" tabindex="-1">
+      <button class="icon-btn modal__close" type="button" data-close aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="pm">
+        <div class="compare" id="compare">
+          <div class="compare__layer compare__after" id="cmpAfter"></div>
+          <div class="compare__layer compare__before" id="cmpBefore"></div>
+          <div class="compare__handle" id="cmpHandle" aria-hidden="true"><span></span></div>
+          <span class="compare__lbl compare__lbl--l">Plan</span>
+          <span class="compare__lbl compare__lbl--r">Rendu 3D</span>
+          <label class="sr-only" for="cmpRange">Comparer le plan et le bâtiment livré</label>
+          <input type="range" id="cmpRange" min="0" max="100" value="50" class="compare__range">
+        </div>
+        <div class="pm__body">
+          <p class="kicker" id="pmCat"></p>
+          <h3 id="pmTitle"></h3>
+          <p id="pmDesc"></p>
+          <dl class="pm__facts" id="pmFacts"></dl>
+          <div class="pm__nav">
+            <button class="btn btn--sm btn--ghost" id="pmPrev" type="button">← Précédent</button>
+            <button class="btn btn--sm btn--ghost" id="pmNext" type="button">Suivant →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale confirmation -->
+  <div class="modal" id="okModal" role="dialog" aria-modal="true" aria-labelledby="okTitle" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" tabindex="-1">
+      <div class="ok-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div>
+      <h3 id="okTitle">Rendez-vous demandé</h3>
+      <p id="okText"></p>
+      <dl class="recap" id="okRecap"></dl>
+      <button class="btn btn--primary btn--block" type="button" data-close>Parfait</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/Sky.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="vendor/RoomEnvironment.js"></script>
+  <script src="vendor/RoundedBoxGeometry.js"></script>
+  <script src="house3d.js"></script>
+  <script src="app.js"></script>
+  <script src="planner3d.js"></script>
+</body>
+</html>
